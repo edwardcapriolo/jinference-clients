@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "FastAPI",
+    "title": "jinference",
     "version": "0.1.0"
   },
   "paths": {
@@ -397,7 +397,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCompletionResponse"
+                }
               },
               "text/event-stream": {}
             }
@@ -1205,6 +1207,53 @@
   },
   "components": {
     "schemas": {
+
+      "ChatCompletionResponseChoiceMessage": {
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        }
+      },
+
+      "ChatCompletionResponseChoice": {
+        "properties": {
+          "finish_reason" : {
+            "type" : "string",
+            "title": "finishReason"
+          },
+          "index": {
+            "type" : "integer"
+          },
+          "message": {
+            "$ref": "#/components/schemas/ChatCompletionResponseChoiceMessage"
+          }
+        }
+      },
+
+      "ChatCompletionResponse": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "object" : {
+            "type": "string"
+          },
+          "model" : {
+            "type": "string"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatCompletionResponseChoice"
+            }
+          }
+        }
+      },
+
       "ActionClick": {
         "properties": {
           "button": {
