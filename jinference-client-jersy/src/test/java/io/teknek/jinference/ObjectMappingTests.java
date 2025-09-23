@@ -1,6 +1,7 @@
 package io.teknek.jinference;
 
 import io.teknek.jinference.model.ChatCompletionResponse;
+
 import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.io.IOException;
